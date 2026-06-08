@@ -1,0 +1,242 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FormalVerify",
+          "version": "0.1.0",
+          "organization": "FormalVerify",
+          "rules": [
+            {
+              "id": "integer_overflow",
+              "name": "潜在整数溢出 - 乘法操作",
+              "shortDescription": {
+                "text": "潜在整数溢出 - 乘法操作"
+              },
+              "fullDescription": {
+                "text": "乘法操作未进行溢出检查，可能导致整数溢出漏洞。攻击者可通过构造特殊输入触发溢出，绕过数值限制。"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "使用 SafeMath 库进行算术运算\n使用 Solidity 0.8+ 版本的内置溢出检查\n在运算前后添加 require 语句进行边界检查\n使用 OpenZeppelin 的 SafeMath 或 SignedMath 库",
+                "markdown": "- 使用 SafeMath 库进行算术运算\n- 使用 Solidity 0.8+ 版本的内置溢出检查\n- 在运算前后添加 require 语句进行边界检查\n- 使用 OpenZeppelin 的 SafeMath 或 SignedMath 库"
+              },
+              "properties": {
+                "severity": "high",
+                "cwe": [
+                  "CWE-190",
+                  "CWE-682"
+                ]
+              }
+            },
+            {
+              "id": "access_control",
+              "name": "访问控制缺失 (Missing Access Control)",
+              "shortDescription": {
+                "text": "访问控制缺失 (Missing Access Control)"
+              },
+              "fullDescription": {
+                "text": "函数 mint 是公开的敏感函数，但未检测到任何访问控制检查。任何人都可以调用此函数，可能导致未授权的操作，如资金提取、权限提升等。"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "添加 onlyOwner 或类似的角色检查修饰器\n使用 OpenZeppelin 的 Ownable 或 AccessControl 合约\n实现基于角色的访问控制（RBAC）\n对敏感函数添加 msg.sender 校验\n使用 multi-sig 机制进行关键操作",
+                "markdown": "- 添加 onlyOwner 或类似的角色检查修饰器\n- 使用 OpenZeppelin 的 Ownable 或 AccessControl 合约\n- 实现基于角色的访问控制（RBAC）\n- 对敏感函数添加 msg.sender 校验\n- 使用 multi-sig 机制进行关键操作"
+              },
+              "properties": {
+                "severity": "high",
+                "cwe": [
+                  "CWE-284",
+                  "CWE-306"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "integer_overflow",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "乘法操作未进行溢出检查，可能导致整数溢出漏洞。攻击者可通过构造特殊输入触发溢出，绕过数值限制。"
+          },
+          "locations": [],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef2716e9-b30d-5701-8253-73f11d65d354"
+          },
+          "properties": {
+            "confidence": 0.6,
+            "trigger_condition": "操作数取值范围超过uint256上/下界时触发，乘法运算结果溢出",
+            "cwe": [
+              "CWE-190",
+              "CWE-682"
+            ]
+          }
+        },
+        {
+          "ruleId": "integer_overflow",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "通过符号执行和约束求解，确认 mul 操作在特定输入下会发生整数溢出。该漏洞可被利用来绕过数值校验。"
+          },
+          "locations": [],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef2716e9-b30d-5701-8253-73f11d65d354"
+          },
+          "properties": {
+            "confidence": 0.95,
+            "trigger_condition": "当左操作数 = load.0，右操作数 = recipients.0 时触发溢出，结果为 load.0*recipients.0",
+            "cwe": [
+              "CWE-190",
+              "CWE-682"
+            ]
+          }
+        },
+        {
+          "ruleId": "integer_overflow",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "加法操作未进行溢出检查，可能导致整数溢出漏洞。攻击者可通过构造特殊输入触发溢出，绕过数值限制。"
+          },
+          "locations": [],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef2716e9-b30d-5701-8253-73f11d65d354"
+          },
+          "properties": {
+            "confidence": 0.6,
+            "trigger_condition": "操作数取值范围超过uint256上/下界时触发，加法运算结果溢出",
+            "cwe": [
+              "CWE-190",
+              "CWE-682"
+            ]
+          }
+        },
+        {
+          "ruleId": "access_control",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "函数 mint 是公开的敏感函数，但未检测到任何访问控制检查。任何人都可以调用此函数，可能导致未授权的操作，如资金提取、权限提升等。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contract.sol"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 0,
+                  "endLine": 0,
+                  "endColumn": 0
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "356dc761-aef5-54b2-8162-856b51675786"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "trigger_condition": "任何地址调用该函数时都能执行敏感操作，无需权限验证",
+            "cwe": [
+              "CWE-284",
+              "CWE-306"
+            ]
+          }
+        },
+        {
+          "ruleId": "access_control",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "函数 transfer 是公开的敏感函数，但未检测到任何访问控制检查。任何人都可以调用此函数，可能导致未授权的操作，如资金提取、权限提升等。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contract.sol"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 0,
+                  "endLine": 0,
+                  "endColumn": 0
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89049357-b93f-5591-80ce-f67f8d9bbe45"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "trigger_condition": "任何地址调用该函数时都能执行敏感操作，无需权限验证",
+            "cwe": [
+              "CWE-284",
+              "CWE-306"
+            ]
+          }
+        },
+        {
+          "ruleId": "access_control",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "函数 batchTransfer 是公开的敏感函数，但未检测到任何访问控制检查。任何人都可以调用此函数，可能导致未授权的操作，如资金提取、权限提升等。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contract.sol"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 0,
+                  "endLine": 0,
+                  "endColumn": 0
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "adab0d19-abf1-56be-843c-2b52436ec5f0"
+          },
+          "properties": {
+            "confidence": 0.7,
+            "trigger_condition": "任何地址调用该函数时都能执行敏感操作，无需权限验证",
+            "cwe": [
+              "CWE-284",
+              "CWE-306"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTimeUtc": "2026-06-08T08:39:15.725364Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "examples/integer_overflow.sol"
+          }
+        }
+      ]
+    }
+  ]
+}

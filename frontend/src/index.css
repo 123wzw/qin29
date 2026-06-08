@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.app-container {
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #001529 0%, #003a8c 100%);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.app-logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-content {
+  padding: 24px;
+  background: #f0f2f5;
+  min-height: calc(100vh - 64px);
+}
+
+.code-editor-container {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.graph-container {
+  width: 100%;
+  height: 500px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  background: white;
+}
+
+.vulnerability-card {
+  margin-bottom: 12px;
+}
+
+.severity-critical {
+  border-left: 4px solid #cf1322;
+}
+
+.severity-high {
+  border-left: 4px solid #fa541c;
+}
+
+.severity-medium {
+  border-left: 4px solid #faad14;
+}
+
+.severity-low {
+  border-left: 4px solid #389e0d;
+}
+
+.severity-info {
+  border-left: 4px solid #1890ff;
+}
+
+.analysis-layout {
+  display: flex;
+  gap: 16px;
+  height: calc(100vh - 180px);
+}
+
+.analysis-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analysis-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.tab-content {
+  padding: 16px;
+  background: white;
+  border-radius: 0 0 8px 8px;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.stat-label {
+  color: #8c8c8c;
+  margin-top: 4px;
+}

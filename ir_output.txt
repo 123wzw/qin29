@@ -1,0 +1,53 @@
+; Module: contract_module
+
+contract ReentrancyVulnerable {
+
+  define void @deposit() {
+
+  entry:
+    return
+
+  }
+
+  define void @withdraw(u256 %amount.0) {
+
+  entry:
+    %(bool success, ).0 = alloca
+    store %msg.sender.call{value: amount}(""), %(bool success, ).0
+    require %success, "Transfer failed"
+    %load.0 = load %amount.0
+    return
+
+  }
+
+  define void @withdrawAll() {
+
+  entry:
+    %add.0 = add %c_1461501637330902918203684832715134097247676309407, %msg_sender
+    %sload.0 = sload %add.0
+    %gt.0 = gt %balance, %c_0
+    require %gt.0
+    %(bool success, ).0 = alloca
+    store %msg.sender.call{value: balance}(""), %(bool success, ).0
+    require %success
+    return
+
+  }
+
+  define u256 @getBalance() {
+
+  entry:
+    %add.0 = add %c_1461501637330902918203684832715134097247676309407, %msg_sender
+    %sload.0 = sload %add.0
+    return %sload.0
+
+  }
+
+  define u256 @getContractBalance() {
+
+  entry:
+    return %this).balanc
+
+  }
+
+}
